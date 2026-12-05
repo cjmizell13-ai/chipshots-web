@@ -514,6 +514,9 @@ const triviaRsvp = "https://form.jotform.com/262977444520059";
 // Reservation form for the Nov 15 brunch (name, contact, party size, seating), so
 // the kitchen has a head count. The Facebook Event links to the same form.
 const brunchNov15 = "https://form.jotform.com/263127147256154";
+// Toast Tables reservations for Sunday brunch, from December on.
+const brunchToast =
+  "https://tables.toasttab.com/chip-shots-1473-east-lake-mead-parkway-suite-110/experience/chip-shots-sunday-brunch-buffet";
 const brunchDesc =
   "Brunch buffet with a prime rib carving station, breakfast favorites and more. Adults $35, kids 6–12 $17, 5 and under free. Bottomless mimosas and Bloody Marys $15.";
 export const upcomingEventsIntro =
@@ -609,12 +612,16 @@ export const upcomingEvents: ScheduledEvent[] = [
     title: "Sunday Prime Rib Brunch",
     time: "10:00 AM–1:00 PM",
     desc: brunchDesc,
+    signup: brunchToast,
+    signupLabel: "Reserve a table",
   },
   {
     date: "2026-12-20",
     title: "Sunday Prime Rib Brunch",
     time: "10:00 AM–1:00 PM",
     desc: brunchDesc,
+    signup: brunchToast,
+    signupLabel: "Reserve a table",
   },
 ];
 
