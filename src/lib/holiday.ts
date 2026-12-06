@@ -32,7 +32,7 @@ export const holidayDeals: HolidayDeal[] = [
   {
     key: "annual",
     eyebrow: "Annual membership",
-    title: "13 months for 12",
+    title: "13 months for 10",
     body: "$2,390 for 13 months of membership, just $184/month. Unlimited bay time, 24/7, 2 active hours at a time.",
     fine: "Save $717 compared to paying monthly. Ends Dec 31.",
     cta: "Get 13 months",
@@ -74,7 +74,7 @@ export const holidayBanners: {
     until: "2026-12-24",
   },
   {
-    message: "Annual membership: 13 months for the price of 12, just $184/month. Through Dec 31",
+    message: "Annual membership: 13 months for the price of 10, just $184/month. Through Dec 31",
     cta: "See the deal",
     href: business.membershipJoin,
     until: "2026-12-31",
