@@ -510,13 +510,20 @@ export type ScheduledEvent = {
   /** Button text for `signup`; defaults to "Sign up". */
   signupLabel?: string;
 };
-const triviaRsvp = "https://form.jotform.com/262977444520059";
+// Toast Tables reservations for trivia and music bingo nights.
+const weeklyNightRsvp =
+  "https://tables.toasttab.com/restaurants/261386bf-6186-4aee-a6d4-2e20677b85b0/findTime";
+const triviaRsvp = weeklyNightRsvp;
 // Reservation form for the Nov 15 brunch (name, contact, party size, seating), so
 // the kitchen has a head count. The Facebook Event links to the same form.
 const brunchNov15 = "https://form.jotform.com/263127147256154";
 // Toast Tables reservations for Sunday brunch, from December on.
 const brunchToast =
   "https://tables.toasttab.com/chip-shots-1473-east-lake-mead-parkway-suite-110/experience/chip-shots-sunday-brunch-buffet";
+// Weekly nights, listed date by date so each shows on the events calendar.
+// Add the next run of Tuesdays and Wednesdays when these run out (Dec 30).
+const triviaDesc = "Team trivia with mini challenges between rounds. Free to play.";
+const bingoDesc = "Bingo played with songs you know in place of numbers. Free to play.";
 const brunchDesc =
   "Brunch buffet with a prime rib carving station, breakfast favorites and more. Adults $35, kids 6–12 $17, 5 and under free. Bottomless mimosas and Bloody Marys $15.";
 export const upcomingEventsIntro =
@@ -616,11 +623,75 @@ export const upcomingEvents: ScheduledEvent[] = [
     signupLabel: "Reserve a table",
   },
   {
+    date: "2026-12-08",
+    title: "Trivia Tuesday",
+    time: "6:30–8:00 PM",
+    desc: triviaDesc,
+    signup: triviaRsvp,
+    signupLabel: "Reserve a table",
+  },
+  {
+    date: "2026-12-09",
+    title: "Music Bingo",
+    time: "6:30–8:00 PM",
+    desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
+  },
+  {
+    date: "2026-12-15",
+    title: "Trivia Tuesday",
+    time: "6:30–8:00 PM",
+    desc: triviaDesc,
+    signup: triviaRsvp,
+    signupLabel: "Reserve a table",
+  },
+  {
+    date: "2026-12-16",
+    title: "Music Bingo",
+    time: "6:30–8:00 PM",
+    desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
+  },
+  {
     date: "2026-12-20",
     title: "Sunday Prime Rib Brunch",
     time: "10:00 AM–1:00 PM",
     desc: brunchDesc,
     signup: brunchToast,
+    signupLabel: "Reserve a table",
+  },
+  {
+    date: "2026-12-22",
+    title: "Trivia Tuesday",
+    time: "6:30–8:00 PM",
+    desc: triviaDesc,
+    signup: triviaRsvp,
+    signupLabel: "Reserve a table",
+  },
+  {
+    date: "2026-12-23",
+    title: "Music Bingo",
+    time: "6:30–8:00 PM",
+    desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
+  },
+  {
+    date: "2026-12-29",
+    title: "Trivia Tuesday",
+    time: "6:30–8:00 PM",
+    desc: triviaDesc,
+    signup: triviaRsvp,
+    signupLabel: "Reserve a table",
+  },
+  {
+    date: "2026-12-30",
+    title: "Music Bingo",
+    time: "6:30–8:00 PM",
+    desc: bingoDesc,
+    signup: weeklyNightRsvp,
     signupLabel: "Reserve a table",
   },
 ];
