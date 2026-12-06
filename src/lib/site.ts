@@ -510,7 +510,10 @@ export type ScheduledEvent = {
   /** Button text for `signup`; defaults to "Sign up". */
   signupLabel?: string;
 };
-const triviaRsvp = "https://form.jotform.com/262977444520059";
+// Toast Tables reservations for trivia and music bingo nights.
+const weeklyNightRsvp =
+  "https://tables.toasttab.com/restaurants/261386bf-6186-4aee-a6d4-2e20677b85b0/findTime";
+const triviaRsvp = weeklyNightRsvp;
 // Reservation form for the Nov 15 brunch (name, contact, party size, seating), so
 // the kitchen has a head count. The Facebook Event links to the same form.
 const brunchNov15 = "https://form.jotform.com/263127147256154";
@@ -632,6 +635,8 @@ export const upcomingEvents: ScheduledEvent[] = [
     title: "Music Bingo",
     time: "6:30–8:00 PM",
     desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
   },
   {
     date: "2026-12-15",
@@ -646,6 +651,8 @@ export const upcomingEvents: ScheduledEvent[] = [
     title: "Music Bingo",
     time: "6:30–8:00 PM",
     desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
   },
   {
     date: "2026-12-20",
@@ -668,6 +675,8 @@ export const upcomingEvents: ScheduledEvent[] = [
     title: "Music Bingo",
     time: "6:30–8:00 PM",
     desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
   },
   {
     date: "2026-12-29",
@@ -682,6 +691,8 @@ export const upcomingEvents: ScheduledEvent[] = [
     title: "Music Bingo",
     time: "6:30–8:00 PM",
     desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
   },
   {
     date: "2027-01-05",
@@ -696,6 +707,8 @@ export const upcomingEvents: ScheduledEvent[] = [
     title: "Music Bingo",
     time: "6:30–8:00 PM",
     desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
   },
   {
     date: "2027-01-12",
@@ -710,6 +723,8 @@ export const upcomingEvents: ScheduledEvent[] = [
     title: "Music Bingo",
     time: "6:30–8:00 PM",
     desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
   },
   {
     date: "2027-01-19",
@@ -724,6 +739,8 @@ export const upcomingEvents: ScheduledEvent[] = [
     title: "Music Bingo",
     time: "6:30–8:00 PM",
     desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
   },
   {
     date: "2027-01-26",
@@ -738,6 +755,8 @@ export const upcomingEvents: ScheduledEvent[] = [
     title: "Music Bingo",
     time: "6:30–8:00 PM",
     desc: bingoDesc,
+    signup: weeklyNightRsvp,
+    signupLabel: "Reserve a table",
   },
 ];
 
