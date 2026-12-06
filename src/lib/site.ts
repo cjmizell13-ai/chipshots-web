@@ -521,7 +521,7 @@ const brunchNov15 = "https://form.jotform.com/263127147256154";
 const brunchToast =
   "https://tables.toasttab.com/chip-shots-1473-east-lake-mead-parkway-suite-110/experience/chip-shots-sunday-brunch-buffet";
 // Weekly nights, listed date by date so each shows on the events calendar.
-// Add the next run of Tuesdays and Wednesdays when these run out (Jan 27).
+// Add the next run of Tuesdays and Wednesdays when these run out (Dec 30).
 const triviaDesc = "Team trivia with mini challenges between rounds. Free to play.";
 const bingoDesc = "Bingo played with songs you know in place of numbers. Free to play.";
 const brunchDesc =
@@ -688,70 +688,6 @@ export const upcomingEvents: ScheduledEvent[] = [
   },
   {
     date: "2026-12-30",
-    title: "Music Bingo",
-    time: "6:30–8:00 PM",
-    desc: bingoDesc,
-    signup: weeklyNightRsvp,
-    signupLabel: "Reserve a table",
-  },
-  {
-    date: "2027-01-05",
-    title: "Trivia Tuesday",
-    time: "6:30–8:00 PM",
-    desc: triviaDesc,
-    signup: triviaRsvp,
-    signupLabel: "Reserve a table",
-  },
-  {
-    date: "2027-01-06",
-    title: "Music Bingo",
-    time: "6:30–8:00 PM",
-    desc: bingoDesc,
-    signup: weeklyNightRsvp,
-    signupLabel: "Reserve a table",
-  },
-  {
-    date: "2027-01-12",
-    title: "Trivia Tuesday",
-    time: "6:30–8:00 PM",
-    desc: triviaDesc,
-    signup: triviaRsvp,
-    signupLabel: "Reserve a table",
-  },
-  {
-    date: "2027-01-13",
-    title: "Music Bingo",
-    time: "6:30–8:00 PM",
-    desc: bingoDesc,
-    signup: weeklyNightRsvp,
-    signupLabel: "Reserve a table",
-  },
-  {
-    date: "2027-01-19",
-    title: "Trivia Tuesday",
-    time: "6:30–8:00 PM",
-    desc: triviaDesc,
-    signup: triviaRsvp,
-    signupLabel: "Reserve a table",
-  },
-  {
-    date: "2027-01-20",
-    title: "Music Bingo",
-    time: "6:30–8:00 PM",
-    desc: bingoDesc,
-    signup: weeklyNightRsvp,
-    signupLabel: "Reserve a table",
-  },
-  {
-    date: "2027-01-26",
-    title: "Trivia Tuesday",
-    time: "6:30–8:00 PM",
-    desc: triviaDesc,
-    signup: triviaRsvp,
-    signupLabel: "Reserve a table",
-  },
-  {
-    date: "2027-01-27",
     title: "Music Bingo",
     time: "6:30–8:00 PM",
     desc: bingoDesc,
