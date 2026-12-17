@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { schedule, timezone } from "@/lib/site";
 
 type Status = { open: boolean; label: string };
@@ -56,16 +56,37 @@ function computeStatus(): Status {
   };
 }
 
+// The clock lives outside React, so read it as an external store.
+// Re-check once a minute.
+function subscribe(onChange: () => void) {
+  const id = setInterval(onChange, 60_000);
+  return () => clearInterval(id);
+}
+
+// useSyncExternalStore compares snapshots with Object.is, so hand back the
+// same object until the status actually changes.
+let lastStatus: Status | null = null;
+function getSnapshot(): Status {
+  const next = computeStatus();
+  if (
+    lastStatus === null ||
+    lastStatus.open !== next.open ||
+    lastStatus.label !== next.label
+  ) {
+    lastStatus = next;
+  }
+  return lastStatus;
+}
+
+// Pages are prerendered, and the server can't know the visitor's "now".
+// Render nothing on the server and during hydration to avoid a mismatch.
+function getServerSnapshot(): Status | null {
+  return null;
+}
+
 export default function OpenStatus({ className = "" }: { className?: string }) {
-  const [status, setStatus] = useState<Status | null>(null);
+  const status = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  useEffect(() => {
-    setStatus(computeStatus());
-    const id = setInterval(() => setStatus(computeStatus()), 60_000);
-    return () => clearInterval(id);
-  }, []);
-
-  // Render nothing until mounted to avoid a hydration mismatch.
   if (!status) return null;
 
   return (

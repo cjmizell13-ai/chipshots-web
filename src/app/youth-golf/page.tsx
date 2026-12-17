@@ -150,7 +150,7 @@ export default function YouthGolf() {
           </Reveal>
           <div className="order-1 lg:order-2">
             <Reveal>
-              <p className="eyebrow text-gold">Kids' birthday parties</p>
+              <p className="eyebrow text-gold">Kids&apos; birthday parties</p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="font-display mt-3 text-4xl font-light text-green-deep sm:text-5xl">

@@ -84,7 +84,7 @@ export default function HolidayParties() {
             </h2>
             <p className="mt-4 leading-relaxed text-muted">
               Every party is quoted to your group, so send us a headcount and a
-              date or two and we'll reply with options and pricing.
+              date or two and we&apos;ll reply with options and pricing.
             </p>
           </div>
         </Reveal>
@@ -162,8 +162,8 @@ export default function HolidayParties() {
                 Ask about your date.
               </h2>
               <p className="mt-5 max-w-sm leading-relaxed text-muted">
-                Choose "Holiday Party," add your headcount and a date or two,
-                and we'll reply with options and pricing, usually within a
+                Choose &quot;Holiday Party,&quot; add your headcount and a date or two,
+                and we&apos;ll reply with options and pricing, usually within a
                 business day. Prefer to talk? Call {business.phone}.
               </p>
               <div className="mt-8 overflow-hidden rounded-3xl shadow-[var(--shadow-soft)]">

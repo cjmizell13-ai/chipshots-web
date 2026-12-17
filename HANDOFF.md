@@ -8,7 +8,7 @@ simulator + bar + restaurant in Henderson, NV. Veteran-owned. Now open.
 Aesthetic: Augusta National–inspired (deep green + gold + cream).
 
 ## Stack
-- Next.js 16.2.7 (App Router, Turbopack, RSC) + React 19 + TypeScript
+- Next.js 16.5.3 (App Router, Turbopack, RSC) + React 19 + TypeScript
 - Tailwind CSS v4 (`@theme` tokens: green-deep, green, green-soft, gold,
   gold-soft, cream, cream-2, line, muted)
 - `motion/react` for animation (motion, AnimatePresence, useReducedMotion)
