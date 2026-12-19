@@ -84,7 +84,7 @@ export default function HolidayDeals({ variant = "default" }: { variant?: Varian
           <Reveal>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="eyebrow text-gold-soft">Black Friday &amp; holiday deals</p>
+                <p className="eyebrow text-gold-soft">Holiday offers</p>
                 <h2 className="font-display mt-3 text-3xl font-light sm:text-4xl">
                   Our best deals of the year.
                 </h2>
