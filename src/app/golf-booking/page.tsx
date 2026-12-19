@@ -318,6 +318,21 @@ export default function GolfBooking() {
           </Reveal>
 
           <Reveal delay={0.1}>
+            {/* Stopgap for a booking-system defect (reproduced Dec 18, 2026):
+                picking a future date resets the time to 12:00 AM. Remove this
+                note once the vendor fixes it. */}
+            <p className="mb-4 border-l-2 border-gold bg-cream px-4 py-3 text-sm leading-relaxed text-ink/80">
+              <span className="font-medium text-ink">Booking for another day?</span>{" "}
+              After you pick a date, the time starts at 12:00 AM. Use the arrow
+              beside the clock to move to the time you want. Or call{" "}
+              <a
+                href={business.phoneHref}
+                className="whitespace-nowrap font-medium text-ink underline underline-offset-2 hover:text-green-soft"
+              >
+                {business.phone}
+              </a>{" "}
+              and we will book it for you.
+            </p>
             <div className="overflow-hidden border border-line bg-white">
               <YgbFrame
                 src={business.booking}
