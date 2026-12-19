@@ -22,8 +22,8 @@ const label = "eyebrow mb-2 block text-ink/70";
 // Jotform inbox and trigger the email notification set up there.
 const JOTFORM_ID = "263076889934072";
 const JOTFORM_SUBMIT_URL = `https://submit.jotform.com/submit/${JOTFORM_ID}`;
-// TODO(parent): real Jotform field name
-const JF_HEARD_FIELD = "q_TODO_heard";
+// Jotform "How did you hear about us?" dropdown (optional there; required here).
+const JF_HEARD_FIELD = "q10_howDid";
 
 /**
  * Request-an-event form. Posts straight to Jotform so every inquiry is
@@ -110,13 +110,7 @@ export default function EventForm() {
     // Until the real field name is filled in above, Jotform ignores the
     // placeholder field, so the answer also rides along in the details box
     // and is never lost. That stops by itself once the name is real.
-    const heardLine = `Heard about us: ${heard}`;
-    jf.append(
-      "q7_q7_textarea5",
-      JF_HEARD_FIELD.includes("TODO")
-        ? [details, heardLine].filter(Boolean).join("\n\n")
-        : details,
-    );
+    jf.append("q7_q7_textarea5", details);
     jf.append(JF_HEARD_FIELD, heard);
 
     setSending(true);
