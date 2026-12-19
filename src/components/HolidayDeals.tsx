@@ -1,74 +1,22 @@
 import { Reveal } from "@/components/ui/motion";
 import { ButtonLink } from "@/components/ui/button";
 import UntilDate from "@/components/ui/UntilDate";
-import { golf } from "@/lib/site";
 import { holidayDeals, type HolidayDeal } from "@/lib/holiday";
 
 type Variant = "default" | "booking" | "gift-cards";
-
-const peakRate = golf.rates.find((r) => r.name === "Peak")?.price ?? "$50";
 
 // Latest end date across all deals — the whole section hides after it.
 const lastDay = holidayDeals.reduce((max, d) => (d.until > max ? d.until : max), "");
 
 /**
- * Black Friday & holiday deals banner. Each card hides itself after its own
+ * Holiday deals banner. Each card hides itself after its own
  * `until` date and the section disappears after the last one (UntilDate
  * checks in the browser, so it works on prerendered pages without a deploy).
  */
 export default function HolidayDeals({ variant = "default" }: { variant?: Variant }) {
-  const firstMonth = holidayDeals.find((d) => d.key === "first-month");
-
-  // On the booking page, lead with the membership pitch: $99 is less than
-  // two peak hours, so anyone booking should just join.
-  if (variant === "booking") {
-    if (!firstMonth) return null;
-    return (
-      <UntilDate until={firstMonth.until}>
-        <section className="bg-green-deep text-cream">
-          <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12">
-            <Reveal>
-              <div className="rounded-3xl border border-gold/50 bg-green-soft/25 p-8 sm:p-10">
-                <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-                  <div>
-                    <p className="eyebrow text-gold-soft">Black Friday sale</p>
-                    <h2 className="font-display mt-3 text-3xl font-light sm:text-4xl">
-                      Booking a bay? Join for $99 instead.
-                    </h2>
-                    <p className="mt-4 max-w-2xl leading-relaxed text-cream/80">
-                      Your first month of membership is{" "}
-                      <span className="font-semibold text-gold">$99</span> with
-                      code <span className="font-semibold text-gold">BLACKFRIDAY</span>
-                      {" "}— less than two peak hours of bay time ({peakRate}/hr).
-                      Then $239/month for unlimited bay time, 24/7, 2 active
-                      hours at a time, plus 10% off food and drinks.
-                    </p>
-                    <p className="mt-3 text-sm text-cream/60">
-                      New members only, one per person. Ends Friday, Dec 4.
-                      Join online or at the front desk.
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 flex-col items-start gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch">
-                    <span className="inline-flex items-center justify-center gap-3 rounded-2xl border border-gold/40 bg-green-deep/60 px-6 py-4">
-                      <span className="text-sm uppercase tracking-wide text-cream/60">
-                        Code
-                      </span>
-                      <span className="font-display text-2xl text-gold sm:text-3xl">
-                        BLACKFRIDAY
-                      </span>
-                    </span>
-                    <ButtonLink href={firstMonth.href} external variant="gold" size="lg" withArrow>
-                      Join for $99
-                    </ButtonLink>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      </UntilDate>
-    );
-  }
+  // The booking page has no offer of its own right now. The prop stays so
+  // the page keeps compiling and a future booking offer can slot back in.
+  if (variant === "booking") return null;
 
   const ordered =
     variant === "gift-cards"

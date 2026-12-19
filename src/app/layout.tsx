@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import VipSignup from "@/components/forms/VipSignup";
 import BackToTop from "@/components/BackToTop";
+import MobileActionBar from "@/components/MobileActionBar";
 import BookingProvider from "@/components/BookingProvider";
 import BookingTracker from "@/components/BookingTracker";
 import InAppBrowserGuard from "@/components/InAppBrowserGuard";
@@ -93,7 +94,7 @@ const jsonLd = {
   url: business.website,
   telephone: business.phone,
   email: business.email,
-  servesCuisine: ["American", "Burgers", "Bar food"],
+  servesCuisine: ["American", "Steak", "Burgers", "Seafood"],
   priceRange: "$$",
   acceptsReservations: reservationsLive ? business.reservations : true,
   hasMenu: `${business.website}/food-drink`,
@@ -255,6 +256,7 @@ export default function RootLayout({
           </main>
           <VipSignup />
           <Footer />
+          <MobileActionBar />
           <BackToTop />
           <BookingTracker />
           <InAppBrowserGuard />

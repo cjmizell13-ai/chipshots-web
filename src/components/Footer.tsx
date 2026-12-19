@@ -21,7 +21,6 @@ export default function Footer() {
               A restaurant, a full bar and five TrackMan bays in east
               Henderson. Veteran-owned.
             </p>
-            <p className="eyebrow mt-5 text-gold-soft">{business.tagline}</p>
           </div>
 
           {/* Explore */}

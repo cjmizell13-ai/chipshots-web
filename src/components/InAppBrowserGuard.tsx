@@ -93,7 +93,7 @@ export default function InAppBrowserGuard() {
             </li>
             <li className="flex gap-3">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-green-deep text-sm font-semibold text-cream">3</span>
-              <span>Tap <strong>Join online</strong> again. Code <strong>BLACKFRIDAY</strong> still works.</span>
+              <span>Tap <strong>Join online</strong> again.</span>
             </li>
           </ol>
           <button

@@ -107,21 +107,22 @@ export default function Home() {
             <h1 className="font-display mt-6 text-[2.5rem] font-bold uppercase leading-[1.02] tracking-[0.04em] text-cream sm:text-6xl xl:text-7xl">
               Henderson&rsquo;s
               <br />
-              indoor
+              restaurant, bar
               <br />
-              <span className="text-gold-soft">golf club.</span>
+              <span className="text-gold-soft">and golf lounge.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mx-auto mt-6 max-w-xl text-lg text-cream/85 md:mx-0">
-              A restaurant, a bar and five private TrackMan bays on Lake Mead
-              Parkway. Open to the public, every day.
+              A full restaurant and a full bar, open to everyone, every day.
+              Five private TrackMan bays are in the next room. You
+              don&rsquo;t need to golf or be a member to come in for dinner.
             </p>
           </Reveal>
           <Reveal delay={0.22}>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start">
-              <BookButton variant="gold" size="lg" withArrow />
-              <ReserveButton source="home_hero" variant="ghost-light" size="lg" />
+              <ReserveButton source="home_hero" variant="gold" size="lg" />
+              <BookButton variant="ghost-light" size="lg" />
               <Link href="/food-drink" className="text-cta text-cream">
                 Menu
               </Link>
@@ -130,9 +131,9 @@ export default function Home() {
 
           <dl className="mx-auto mt-12 grid max-w-3xl grid-cols-3 border-t border-cream/15 md:mx-0">
             {[
-              { k: "Private bays", v: String(golf.bays) },
-              { k: "Rates from", v: `${nonPeak.price}`, u: nonPeak.unit },
               { k: "Open daily until", v: "10 PM" },
+              { k: "Private bays", v: String(golf.bays) },
+              { k: "Bay rates from", v: `${nonPeak.price}`, u: nonPeak.unit },
             ].map((f, i) => (
               <div
                 key={f.k}

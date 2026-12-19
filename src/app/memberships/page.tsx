@@ -4,6 +4,7 @@ import PageHero from "@/components/ui/PageHero";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
 import { Icon } from "@/components/ui/icons";
 import MembershipTiers from "@/components/MembershipTiers";
+import ClubTourButton from "@/components/ClubTourButton";
 import MembershipMath from "@/components/MembershipMath";
 import BookButton from "@/components/BookButton";
 import PixelEvent from "@/components/PixelEvent";
@@ -158,6 +159,22 @@ export default function Memberships() {
           </Reveal>
 
           <MembershipTiers />
+
+          <Reveal delay={0.05}>
+            <div className="mx-auto mt-14 max-w-2xl rounded-3xl border border-gold/40 bg-green-soft/25 p-8 text-center sm:p-10">
+              <h3 className="font-display text-3xl font-light text-cream">
+                See the club first
+              </h3>
+              <p className="mt-4 leading-relaxed text-cream/75">
+                Come by for a 20-minute tour. We&rsquo;ll show you the bays,
+                the booking app and the dining room, and answer your
+                questions. No commitment.
+              </p>
+              <div className="mt-6 flex justify-center">
+                <ClubTourButton />
+              </div>
+            </div>
+          </Reveal>
 
           <Reveal delay={0.05}>
             <p className="mt-10 text-center text-sm text-cream/55">

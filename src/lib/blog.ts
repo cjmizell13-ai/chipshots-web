@@ -408,7 +408,7 @@ export const posts: Post[] = [
       { type: "h2", text: "So what exactly is TrackMan?" },
       {
         type: "p",
-        text: "TrackMan is the launch-monitor technology behind every bay at Chip Shots — the same system tour pros and club fitters use. Radar tracks your club and ball the instant you swing, then projects the shot onto a big screen in front of you. You're hitting a real golf ball with a real club into the screen, and the software shows you exactly where it would have landed on the course. It reads your swing, keeps score automatically, and even tells you how far each shot flew.",
+        text: "TrackMan is the launch-monitor technology behind every bay at Chip Shots — the same system tour pros and club fitters use. Radar tracks your club and ball the instant you swing, then projects the shot onto a big screen in front of you. You're hitting a real ball with your own swing and a real club into the screen, and the software shows you exactly where it would have landed on the course. It reads your swing, keeps score automatically, and even tells you how far each shot flew.",
       },
       { type: "h2", text: "How a bay actually works" },
       {

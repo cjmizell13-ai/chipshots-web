@@ -2,14 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { business, memberships } from "@/lib/site";
+import { business, heardOptions, memberships } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icons";
+
+/** The choice that turns the inquiry into a request for a club tour. */
+export const clubTourOption = "Club tour (20 minutes)";
 
 const tierOptions = [
   ...memberships.map((m) => m.tier),
   "Range Card",
   "Not sure yet, help me choose",
+  clubTourOption,
 ];
 
 const field =
@@ -20,6 +24,8 @@ const label = "mb-1.5 block text-sm font-medium text-green-deep";
 function Dialog({ tier, onClose }: { tier: string; onClose: () => void }) {
   const reduce = useReducedMotion();
   const [sent, setSent] = useState(false);
+  const [choice, setChoice] = useState(tier);
+  const isTour = choice === clubTourOption;
   const panelRef = useRef<HTMLDivElement>(null);
 
   // Lock scroll, close on Escape, focus the panel on open.
@@ -44,13 +50,22 @@ function Dialog({ tier, onClose }: { tier: string; onClose: () => void }) {
     const email = String(data.get("email") || "");
     const selectedTier = String(data.get("tier") || "");
     const message = String(data.get("message") || "");
+    const heard = String(data.get("heard") || "");
+    const tourTime = String(data.get("tourTime") || "");
+    const tour = selectedTier === clubTourOption;
 
-    const subject = `Membership inquiry, ${selectedTier}`;
+    const subject = tour
+      ? `Club tour request, ${name}`
+      : `Membership inquiry, ${selectedTier}`;
     const body = [
+      ...(tour ? ["Request: a 20-minute club tour", ""] : []),
       `Name: ${name}`,
       `Phone: ${phone}`,
       `Email: ${email}`,
-      `Interested in: ${selectedTier}`,
+      tour
+        ? `Preferred day and time: ${tourTime || "No preference given"}`
+        : `Interested in: ${selectedTier}`,
+      `Heard about us: ${heard}`,
       "",
       "Message:",
       message,
@@ -106,7 +121,7 @@ function Dialog({ tier, onClose }: { tier: string; onClose: () => void }) {
               <Icon.check className="h-7 w-7" />
             </span>
             <h3 className="font-display mt-5 text-2xl text-green-deep">
-              Your inquiry is ready to send.
+              {isTour ? "Your tour request is ready to send." : "Your inquiry is ready to send."}
             </h3>
             <p className="mt-2 max-w-sm text-muted">
               We opened a pre-filled email in your mail app. Send it and we
@@ -127,23 +142,25 @@ function Dialog({ tier, onClose }: { tier: string; onClose: () => void }) {
               id="membership-form-title"
               className="font-display mt-2 text-3xl text-green-deep"
             >
-              Membership inquiry
+              {isTour ? "Schedule a club tour" : "Membership inquiry"}
             </h3>
             <p className="mt-2 text-sm text-muted">
-              Tell us a little about yourself, and we will be in touch to talk
-              it through.
+              {isTour
+                ? "Tell us when suits you, and we will confirm a time by phone or email."
+                : "Tell us a little about yourself, and we will be in touch to talk it through."}
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 grid gap-5">
               <div>
                 <label htmlFor="m-tier" className={label}>
-                  Membership <span className="text-gold">*</span>
+                  I&rsquo;m interested in <span className="text-gold">*</span>
                 </label>
                 <select
                   id="m-tier"
                   name="tier"
                   required
-                  defaultValue={tier}
+                  value={choice}
+                  onChange={(e) => setChoice(e.target.value)}
                   className={field}
                 >
                   {tierOptions.map((t) => (
@@ -195,6 +212,34 @@ function Dialog({ tier, onClose }: { tier: string; onClose: () => void }) {
                   placeholder="you@email.com"
                 />
               </div>
+              {isTour && (
+                <div>
+                  <label htmlFor="m-tour-time" className={label}>
+                    Preferred day and time <span className="text-muted/70">(optional)</span>
+                  </label>
+                  <input
+                    id="m-tour-time"
+                    name="tourTime"
+                    className={field}
+                    placeholder="e.g. Saturday morning"
+                  />
+                </div>
+              )}
+              <div>
+                <label htmlFor="m-heard" className={label}>
+                  How did you hear about us? <span className="text-gold">*</span>
+                </label>
+                <select id="m-heard" name="heard" required className={field} defaultValue="">
+                  <option value="" disabled>
+                    Select one
+                  </option>
+                  {heardOptions.map((o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  ))}
+                </select>
+              </div>
               <div>
                 <label htmlFor="m-message" className={label}>
                   Anything else? <span className="text-muted/70">(optional)</span>
@@ -208,7 +253,7 @@ function Dialog({ tier, onClose }: { tier: string; onClose: () => void }) {
                 />
               </div>
               <Button type="submit" variant="gold" size="lg" withArrow className="w-full">
-                Send inquiry
+                {isTour ? "Request a tour" : "Send inquiry"}
               </Button>
             </form>
           </>

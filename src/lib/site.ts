@@ -1081,10 +1081,10 @@ export const faqs: Faq[] = [
 export const owners = "Mark & Roseanne Mizell";
 
 // Google reviews, quoted word for word (sentences trimmed, never reworded).
-// Pulled Nov 24, 2026 from the Google listing: 5.0 stars, 69 reviews.
+// Pulled Dec 18, 2026 from the Google listing: 5.0 stars, 78 reviews.
 export const googleReviews = {
   rating: "5.0",
-  count: 69,
+  count: 78,
   href: "https://search.google.com/local/reviews?placeid=ChIJcda6KXDXyIARqYkMvm-FCow",
   quotes: [
     {
@@ -1105,3 +1105,15 @@ export const googleReviews = {
     },
   ],
 };
+
+// "How did you hear about us?" choices, shared by the event, contact and
+// membership forms so the answers line up across all three.
+export const heardOptions = [
+  "Google Search",
+  "Google Maps",
+  "Instagram/Facebook",
+  "Friend/Member",
+  "Drove/Walked By",
+  "Postcard/Local Partner",
+  "Other",
+];
