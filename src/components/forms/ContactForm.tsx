@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { business } from "@/lib/site";
+import { business, heardOptions } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icons";
 
@@ -19,8 +19,15 @@ export default function ContactForm() {
     const name = String(data.get("name") || "");
     const email = String(data.get("email") || "");
     const message = String(data.get("message") || "");
+    const heard = String(data.get("heard") || "");
 
-    const body = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n");
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Heard about us: ${heard}`,
+      "",
+      message,
+    ].join("\n");
     window.location.href = `mailto:${business.email}?subject=${encodeURIComponent(
       `Message from ${name}`
     )}&body=${encodeURIComponent(body)}`;
@@ -71,6 +78,21 @@ export default function ContactForm() {
               placeholder="you@email.com"
             />
           </div>
+        </div>
+        <div>
+          <label htmlFor="c-heard" className={label}>
+            How did you hear about us? <span className="text-gold">*</span>
+          </label>
+          <select id="c-heard" name="heard" required className={field} defaultValue="">
+            <option value="" disabled>
+              Select one
+            </option>
+            {heardOptions.map((o) => (
+              <option key={o} value={o}>
+                {o}
+              </option>
+            ))}
+          </select>
         </div>
         <div>
           <label htmlFor="c-message" className={label}>

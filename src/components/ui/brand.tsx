@@ -27,9 +27,9 @@ export function Wordmark({
         Chip Shots
       </span>
       <span
-        className={`mt-1.5 text-[0.56rem] font-normal uppercase tracking-[0.34em] ${sub}`}
+        className={`mt-1.5 whitespace-nowrap text-[0.5rem] font-normal uppercase tracking-[0.14em] min-[400px]:tracking-[0.2em] sm:text-[0.56rem] ${sub}`}
       >
-        Golf Club
+        {business.tagline}
       </span>
     </Link>
   );

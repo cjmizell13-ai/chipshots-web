@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { business } from "@/lib/site";
+import { business, heardOptions } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icons";
 
@@ -22,6 +22,8 @@ const label = "eyebrow mb-2 block text-ink/70";
 // Jotform inbox and trigger the email notification set up there.
 const JOTFORM_ID = "263076889934072";
 const JOTFORM_SUBMIT_URL = `https://submit.jotform.com/submit/${JOTFORM_ID}`;
+// TODO(parent): real Jotform field name
+const JF_HEARD_FIELD = "q_TODO_heard";
 
 /**
  * Request-an-event form. Posts straight to Jotform so every inquiry is
@@ -51,6 +53,7 @@ export default function EventForm() {
     const phone = String(data.get("phone") || "");
     const email = String(data.get("email") || "").trim();
     const details = String(data.get("details") || "");
+    const heard = String(data.get("heard") || "");
 
     const subject = `Event inquiry, Chip Shots Golf Club${type ? `: ${type}` : ""}`;
     const body = [
@@ -60,6 +63,7 @@ export default function EventForm() {
       `Event type: ${type}`,
       `Preferred date: ${date}`,
       `Estimated guests: ${guests}`,
+      `Heard about us: ${heard}`,
       "",
       "Details:",
       details,
@@ -103,7 +107,17 @@ export default function EventForm() {
     jf.append("q5_q5_datetime3[day]", dd);
     jf.append("q5_q5_datetime3[year]", yyyy);
     jf.append("q6_q6_number4", guests);
-    jf.append("q7_q7_textarea5", details);
+    // Until the real field name is filled in above, Jotform ignores the
+    // placeholder field, so the answer also rides along in the details box
+    // and is never lost. That stops by itself once the name is real.
+    const heardLine = `Heard about us: ${heard}`;
+    jf.append(
+      "q7_q7_textarea5",
+      JF_HEARD_FIELD.includes("TODO")
+        ? [details, heardLine].filter(Boolean).join("\n\n")
+        : details,
+    );
+    jf.append(JF_HEARD_FIELD, heard);
 
     setSending(true);
     try {
@@ -256,6 +270,21 @@ export default function EventForm() {
             className={field}
             placeholder="e.g. 12"
           />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="heard" className={label}>
+            How did you hear about us? <span className="text-gold">*</span>
+          </label>
+          <select id="heard" name="heard" required className={field} defaultValue="">
+            <option value="" disabled>
+              Select one
+            </option>
+            {heardOptions.map((o) => (
+              <option key={o} value={o}>
+                {o}
+              </option>
+            ))}
+          </select>
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="details" className={label}>

@@ -1,12 +1,12 @@
 import { business } from "@/lib/site";
 
-// Black Friday & holiday deals (Nov 2026). Every deal carries its own last
+// Holiday deals (Dec 2026). Every deal carries its own last
 // day (inclusive, venue time); banners and cards retire themselves after it.
 // Wording rules: "24/7", "2 active hours at a time", $239 is the regular rate,
 // annual = $184/mo and $717 saved. Gift cards lead with dinner and drinks.
 
 export type HolidayDeal = {
-  key: "first-month" | "annual" | "gift-cards";
+  key: "annual" | "gift-cards";
   eyebrow: string;
   title: string;
   code?: string;
@@ -18,17 +18,6 @@ export type HolidayDeal = {
 };
 
 export const holidayDeals: HolidayDeal[] = [
-  {
-    key: "first-month",
-    eyebrow: "Black Friday",
-    title: "$99 first month",
-    code: "BLACKFRIDAY",
-    body: "Unlimited bay time, 24/7, 2 active hours at a time, plus 10% off food and drinks.",
-    fine: "Then $239/month. New members only. Ends Dec 4.",
-    cta: "Join for $99",
-    href: business.membershipJoin,
-    until: "2026-12-04",
-  },
   {
     key: "annual",
     eyebrow: "Annual membership",
@@ -60,13 +49,6 @@ export const holidayBanners: {
   href: string;
   until: string;
 }[] = [
-  {
-    code: "BLACKFRIDAY",
-    message: "Black Friday sale: your first month of membership is $99, through Dec 4",
-    cta: "Join for $99",
-    href: business.membershipJoin,
-    until: "2026-12-04",
-  },
   {
     message: "Gift cards: a $20 bonus for every $100, up to $500 per purchase. Buy as many as you like. Through Dec 24",
     cta: "Buy gift cards",

@@ -179,6 +179,46 @@ function MenuBlock({
   );
 }
 
+// Menu structured data, built from the same lists the page renders. Only
+// items with one plain dollar price are included; two-size prices are skipped.
+const singlePrice = /^\$(\d+(?:\.\d{1,2})?)$/;
+
+function menuSectionLd(name: string, items: MenuItem[]) {
+  const hasMenuItem = items.flatMap((it) => {
+    const price = singlePrice.exec(it.price.trim())?.[1];
+    if (!price) return [];
+    return [
+      {
+        "@type": "MenuItem",
+        name: it.name,
+        ...(it.desc ? { description: it.desc } : {}),
+        offers: { "@type": "Offer", price, priceCurrency: "USD" },
+      },
+    ];
+  });
+  return hasMenuItem.length ? [{ "@type": "MenuSection", name, hasMenuItem }] : [];
+}
+
+const menuLd = {
+  "@context": "https://schema.org",
+  "@type": "Menu",
+  name: `${business.name} Menu`,
+  url: `${business.website}/food-drink`,
+  inLanguage: "en",
+  hasMenuSection: [
+    ...foodMenu.flatMap((s) => menuSectionLd(s.title, s.items)),
+    ...menuSectionLd("Shakes", shakes),
+    ...menuSectionLd("Spiked Shakes (21+)", shakes21),
+    ...menuSectionLd("Cocktails", cocktails),
+    ...menuSectionLd("Draft Beer", drafts),
+    ...menuSectionLd("Pitchers", pitchers),
+    ...menuSectionLd("Bottles & Cans", bottlesCans),
+    ...menuSectionLd("Wine by the Glass", wine),
+    ...menuSectionLd("Wine by the Bottle", wineBottles),
+    ...spirits.flatMap((g) => menuSectionLd(g.type, g.items)),
+  ],
+};
+
 export default function FoodDrink() {
   const brunchDates = upcomingEvents.filter(
     (e) => /brunch/i.test(e.title) && promoActive(e.date),
@@ -192,6 +232,10 @@ export default function FoodDrink() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(menuLd) }}
+      />
       <PlateHero
         kicker="Dine"
         title="The kitchen and the bar."
